@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Simulatore crescita batteri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+  <h1>Simulatore di crescita batterica</h1>
+  <p class="muted">
+    Modello di crescita logistica con mortalità e casualità ambientale
+  </p>
+  <div class="grid">
+
+    <!-- PARAMETRI -->
+    <div class="card">
+      <h3>Parametri biologici</h3>
+
+      <label>
+        Popolazione iniziale
+        <input id="N0" type="number" value="50" min="1">
+      </label>
+
+      <label>
+        Capacità portante (K)
+        <input id="K" type="number" value="1000" min="10">
+      </label>
+
+      <label>
+        Tasso di crescita (r)
+        <input id="r" type="range" min="0" max="1" step="0.01" value="0.25">
+        <span id="rVal" class="muted"></span>
+      </label>
+
+      <label>
+        Mortalità (d)
+        <input id="d" type="range" min="0" max="0.5" step="0.01" value="0.03">
+        <span id="dVal" class="muted"></span>
+      </label>
+
+      <label>
+        Casualità ambientale
+        <input id="noise" type="range" min="0" max="0.2" step="0.01" value="0.02">
+        <span id="nVal" class="muted"></span>
+      </label>
+
+      <hr>
+
+      <h3>Nutrienti & antibiotico</h3>
+
+      <label>
+        Nutrienti iniziali (S0) [0..1]
+        <input id="S0" type="number" value="1" min="0" max="1" step="0.05">
+      </label>
+
+      <label>
+        Consumo nutrienti (c)
+        <input id="c" type="range" min="0" max="0.001" step="0.00001" value="0.0002">
+        <span id="cVal" class="muted"></span>
+      </label>
+
+      <label>
+        Lag phase (Tlag) [step]
+        <input id="Tlag" type="number" value="15" min="0" step="1">
+      </label>
+
+      <label>
+        Tempo antibiotico (tA) [step]
+        <input id="tA" type="number" value="80" min="0" step="1">
+      </label>
+
+      <label>
+        Intensità antibiotico (+d)
+        <input id="extraD" type="range" min="0" max="0.3" step="0.01" value="0.12">
+        <span id="extraDVal" class="muted"></span>
+      </label>
+
+      <div class="buttons">
+        <button id="start">Avvia</button>
+        <button id="pause">Pausa</button>
+        <button id="reset">Reset</button>
+      </div>
+    </div>
+
+    <!-- GRAFICO -->
+    <div class="card">
+      <h3>Andamento della popolazione</h3>
+      <canvas id="chart" width="600" height="300"></canvas>
+
+      <div class="stats">
+        <div>Tempo: <span id="time">0</span></div>
+        <div>Popolazione: <span id="population">0</span></div>
+        <div>Nutrienti S: <span id="nutrients">1.00</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
